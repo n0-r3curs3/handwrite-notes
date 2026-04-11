@@ -1,0 +1,34 @@
+{
+    "BASE_FONT_SIZE": "13.5",
+    "LINE_SPACING": "1",
+    "DPI": "300",
+    "MARGINS": [
+        "0.5",
+        "0.25",
+        "0.5",
+        "0.25"
+    ],
+    "CANVAS_SIZE": [
+        "2480",
+        "3508"
+    ],
+    "VARIANCE": {
+        "letter_spacing_sigma": 1.0,
+        "word_spacing_sigma": 15.0,
+        "line_indent_sigma": 5.0,
+        "font_size_sigma": 2.0,
+        "rotation_sigma": 1.5,
+        "word_vertical_jitter": 2.0,
+        "char_vertical_jitter": 1.0,
+        "line_drift_amplitude": 10.0,
+        "line_drift_frequency": 0.05,
+        "min_word_space_scale": 2.0,
+        "max_word_space_scale": 3.0,
+        "min_letter_space_scale": 2.0,
+        "max_letter_space_scale": 3.0
+    },
+    "INK_PRESSURE": [
+        0,
+        60
+    ]
+}
