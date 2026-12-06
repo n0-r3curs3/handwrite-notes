@@ -63,8 +63,14 @@ python gui.py
 
 1.  **Input File**: Select a `.txt`, `.docx`, or `.pdf` file containing the text you want to convert.
 2.  **Settings**: Adjust page/layout settings and handwriting variation. Variance sliders have editable value entries. Base font size, line spacing, DPI, margins, canvas size, and ink pressure are entries rather than sliders; paper size and fonts are selectors. The settings area scrolls, while the action buttons and status stay outside it.
-3.  **Glyph variation**: Choose `font_only`, `glyph_only`, or `both`. Glyph alternates need the optional dependencies and supported OpenType font features.
+3.  **Glyph variation**: Choose `font_only`, `glyph_only`, or `both`. `font_only` randomly chooses among selected fonts that support each character. `glyph_only` uses the first selected font that supports each character and varies glyphs through supported OpenType alternates. `both` randomizes font selection and uses glyph alternates. If no selected font supports a character, the app tries its system-font fallback. Alternates are read from `salt`, `aalt`, and `ss01`–`ss20` features; fonts without applicable alternates render normally. Glyph alternates require optional dependencies and supported font features.
 4.  **Generate**: Click "Generate PDF". You will be asked where to save the output file.
+
+To run focused glyph-mode tests:
+
+```bash
+python -m unittest test_glyph_modes
+```
 
 ### Page and layout controls
 
