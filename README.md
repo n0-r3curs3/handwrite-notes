@@ -51,29 +51,3 @@ python gui.py
 1.  **Input File**: Select a `.txt`, `.docx`, or `.pdf` file containing the text you want to convert.
 2.  **Settings**: Adjust font size, spacing, and "messiness" (variance) using the sliders.
 3.  **Generate**: Click "Generate PDF". You will be asked where to save the output file.
-
-## Web interface (Flask)
-
-The Tkinter desktop app is the recommended way to use this project locally. A Flask interface and cPanel/Passenger entrypoint are present, but hosted use is incomplete and has not been verified. In particular, `app.py` renders `templates/index.html`, which is missing from this repository, so the web homepage cannot run as checked in. There is no verified live deployment.
-
-Uploading documents to a hosted server may expose their contents to that server and its operator; consider this before using any hosted version.
-
-### cPanel/Passenger deployment guidance (not verified)
-
-These are setup notes only, not confirmation of a working deployment. The missing homepage template must be addressed before the web interface can serve its homepage.
-1. Upload this project to your hosting account (for example via File Manager or SFTP).
-2. In cPanel, open **Setup Python App** and create an app:
-   - Python version: `3.x`
-   - Application root: your project folder
-   - Application URL: your domain or subdomain
-   - Application startup file: `passenger_wsgi.py`
-   - Application Entry point: `application`
-3. Open the app's terminal/command section and install packages:
-   ```bash
-   pip install -r requirements.txt
-   ```
-4. Ensure at least one font is available:
-   - Upload a `.ttf` font file into the project root, or
-   - Make sure system fonts exist on the server.
-
-5. Restart the Python app from cPanel.
