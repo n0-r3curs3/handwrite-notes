@@ -519,9 +519,14 @@ if __name__ == "__main__":
 #         f.write(sample_text)
 
     # 2. Setup Fonts
-    # Place your .ttf files in the same folder as this script.
+    # Place your .ttf files in the fonts folder beside this script.
     # We will automatically find them.
-    fonts = [f for f in os.listdir('.') if f.endswith('.ttf')]
+    font_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
+    fonts = [
+        os.path.join(font_dir, name)
+        for name in (os.listdir(font_dir) if os.path.isdir(font_dir) else [])
+        if name.lower().endswith(".ttf")
+    ]
     
     if not fonts:
         # Fallback if no custom fonts found
@@ -529,7 +534,7 @@ if __name__ == "__main__":
         if sys.platform == "win32": fonts = ["C:\\Windows\\Fonts\\arial.ttf"]
         elif sys.platform == "darwin": fonts = ["/Library/Fonts/Arial.ttf"]
         else: fonts = ["/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"]
-        print("No .ttf files found in current directory. Using system font.")
+        print("No .ttf files found in fonts directory. Using system font.")
     else:
         print(f"Using custom fonts: {fonts}")
 

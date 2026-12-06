@@ -225,9 +225,10 @@ class HandwritingGUI:
             pass
 
     def discover_fonts(self):
+        font_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
         fonts = [
-            os.path.abspath(os.path.join(".", name))
-            for name in os.listdir(".")
+            os.path.join(font_dir, name)
+            for name in (os.listdir(font_dir) if os.path.isdir(font_dir) else [])
             if name.lower().endswith(".ttf")
         ]
         if not fonts:

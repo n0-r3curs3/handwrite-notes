@@ -1,6 +1,6 @@
 # Handwriting Generator
 
-A local Tkinter app that converts `.txt`, Word (`.docx`), and text-extractable PDF (`.pdf`) files into a new handwriting-style PDF. The bundled `Better20-Regular.ttf` (font family **Better 20 Regular**) is the only local TTF included. The app selects all TTF files it finds beside the app by default and randomly chooses among selected fonts for each character, so mixed-font output appears when multiple fonts are available and selected. You can add other TTF files beside the app.
+A local Tkinter app that converts `.txt`, Word (`.docx`), and text-extractable PDF (`.pdf`) files into a new handwriting-style PDF. The bundled `fonts/Better20-Regular.ttf` (font family **Better 20 Regular**) is the only local TTF included. The app selects all TTF files it finds in the `fonts/` directory by default and randomly chooses among selected fonts for each character, so mixed-font output appears when multiple fonts are available and selected. You can add other TTF files to `fonts/`.
 
 ### Features and limitations
 
@@ -82,7 +82,7 @@ python -m unittest test_glyph_modes
 | Margins (left / top / right / bottom) | 0.5 / 0.25 / 0.5 / 0.25 in | Set the page margins on each side. |
 | Base font size | 13.5 pt | Sets the nominal character size. |
 | Line spacing | 1.3× | Sets spacing between lines as a multiplier of the font size. |
-| Fonts | All discovered local TTF files selected | The bundled font is Better 20 Regular. The app discovers TTF files in its directory, not all system fonts. Each character randomly uses a selected font; multiple selected/available fonts can produce mixed-font handwriting. If no local font is found, a system fallback is used. |
+| Fonts | All discovered local TTF files selected | The bundled font is Better 20 Regular. The app discovers TTF files in `fonts/`, not all system fonts. Each character randomly uses a selected font; multiple selected/available fonts can produce mixed-font handwriting. If no local font is found, a system fallback is used. |
 
 ### Handwriting variation controls
 
