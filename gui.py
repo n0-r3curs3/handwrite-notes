@@ -19,6 +19,8 @@ class HandwritingGUI:
 
         # Minimize terminal window
         self.minimize_terminal()
+        self.font_paths = self.discover_fonts()
+        self.font_vars = {}
 
         # Status Bar
         self.status_var = tk.StringVar(value="Ready")
@@ -42,6 +44,8 @@ class HandwritingGUI:
 
         self.canvas.pack(side="left", fill="both", expand=True)
         scrollbar.pack(side="right", fill="y")
+        for sequence in ("<MouseWheel>", "<Button-4>", "<Button-5>"):
+            self.root.bind_all(sequence, self.on_mousewheel, add="+")
 
         # --- File Selection ---
         file_frame = ttk.LabelFrame(self.scrollable_frame, text="Input File")
@@ -68,6 +72,23 @@ class HandwritingGUI:
         r = add_entry(gen_frame, "Base Font Size:", "BASE_FONT_SIZE", config.BASE_FONT_SIZE, r)
         r = add_entry(gen_frame, "Line Spacing:", "LINE_SPACING", config.LINE_SPACING, r)
         r = add_entry(gen_frame, "DPI:", "DPI", config.DPI, r)
+
+        ttk.Label(gen_frame, text="Fonts:").grid(row=r, column=0, padx=5, pady=2, sticky="w")
+        self.font_button = ttk.Menubutton(gen_frame, text="All fonts")
+        self.font_menu = tk.Menu(self.font_button, tearoff=False)
+        self.font_button["menu"] = self.font_menu
+        self.font_button.grid(row=r, column=1, padx=5, pady=2, sticky="w")
+        for font_path in self.font_paths:
+            name = os.path.splitext(os.path.basename(font_path))[0]
+            selected = tk.BooleanVar(value=True)
+            self.font_vars[font_path] = selected
+            self.font_menu.add_checkbutton(
+                label=name,
+                variable=selected,
+                command=lambda path=font_path: self.on_font_toggle(path),
+            )
+        self.update_font_button()
+        r += 1
         
         # Margins
         ttk.Label(gen_frame, text="Margins (L, T, R, B):").grid(row=r, column=0, padx=5, pady=2, sticky="w")
@@ -192,6 +213,57 @@ class HandwritingGUI:
         except Exception:
             pass
 
+    def discover_fonts(self):
+        fonts = [
+            os.path.abspath(os.path.join(".", name))
+            for name in os.listdir(".")
+            if name.lower().endswith(".ttf")
+        ]
+        if not fonts:
+            if sys.platform == "win32":
+                fallback = "C:\\Windows\\Fonts\\arial.ttf"
+            elif sys.platform == "darwin":
+                fallback = "/Library/Fonts/Arial.ttf"
+            else:
+                fallback = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+            fonts = [fallback]
+        return sorted(fonts, key=lambda path: os.path.basename(path).lower())
+
+    def selected_font_paths(self):
+        return [path for path, selected in self.font_vars.items() if selected.get()]
+
+    def update_font_button(self):
+        selected_count = len(self.selected_font_paths())
+        total_count = len(self.font_vars)
+        if selected_count == total_count:
+            label = f"All fonts ({total_count})"
+        else:
+            label = f"{selected_count} of {total_count} fonts"
+        self.font_button.config(text=label)
+
+    def on_font_toggle(self, font_path):
+        if not self.selected_font_paths():
+            self.font_vars[font_path].set(True)
+            self.status_var.set("At least one font must be selected; selection restored.")
+        self.update_font_button()
+
+    def on_mousewheel(self, event):
+        widget = event.widget
+        while widget is not None and widget != self.scrollable_frame:
+            widget = getattr(widget, "master", None)
+        if widget != self.scrollable_frame:
+            return
+
+        if getattr(event, "num", None) == 4:
+            amount = -1
+        elif getattr(event, "num", None) == 5:
+            amount = 1
+        else:
+            delta = getattr(event, "delta", 0)
+            amount = -int(delta / 120) if abs(delta) >= 120 else (-1 if delta > 0 else 1)
+        self.canvas.yview_scroll(amount, "units")
+        return "break"
+
     def browse_input(self):
         filename = filedialog.askopenfilename(filetypes=[("Text/Word/PDF Files", "*.txt *.docx *.pdf")])
         if filename:
@@ -205,7 +277,8 @@ class HandwritingGUI:
             'MARGINS': [v.get() for v in self.margins_vars],
             'CANVAS_SIZE': [v.get() for v in self.canvas_vars],
             'VARIANCE': {k: v.get() for k, v in self.variance_vars.items()},
-            'INK_PRESSURE': (self.ink_min.get(), self.ink_max.get())
+            'INK_PRESSURE': (self.ink_min.get(), self.ink_max.get()),
+            'FONTS': [os.path.basename(path) for path in self.selected_font_paths()]
         }
 
     def save_config(self):
@@ -251,6 +324,18 @@ class HandwritingGUI:
             if 'INK_PRESSURE' in data:
                 self.ink_min.set(data['INK_PRESSURE'][0])
                 self.ink_max.set(data['INK_PRESSURE'][1])
+
+            if 'FONTS' in data:
+                saved_names = set(data['FONTS'])
+                available_names = {os.path.basename(path) for path in self.font_vars}
+                if saved_names and saved_names.issubset(available_names):
+                    for path in self.font_vars:
+                        self.font_vars[path].set(os.path.basename(path) in saved_names)
+                    self.update_font_button()
+                else:
+                    for selected in self.font_vars.values():
+                        selected.set(True)
+                    self.update_font_button()
                 
         except Exception as e:
             messagebox.showerror("Error", f"Failed to load config: {e}")
@@ -272,6 +357,9 @@ class HandwritingGUI:
         
         self.ink_min.set(config.VARIANCE['ink_pressure_range'][0])
         self.ink_max.set(config.VARIANCE['ink_pressure_range'][1])
+        for selected in self.font_vars.values():
+            selected.set(True)
+        self.update_font_button()
 
     def generate(self):
         try:
@@ -307,27 +395,24 @@ class HandwritingGUI:
             except ValueError:
                 messagebox.showerror("Error", "Invalid settings. Please check your inputs.")
                 return
+            fonts = self.selected_font_paths()
+            if not fonts:
+                messagebox.showerror("Error", "Please select at least one font.")
+                return
 
             self.status_var.set("Generating PDF... Please wait.")
             self.generate_btn.config(state="disabled")
             
             # Run generation in a separate thread to keep GUI responsive
-            threading.Thread(target=self._run_generation_thread, args=(input_path, gen_config, var_config, output_path), daemon=True).start()
+            threading.Thread(target=self._run_generation_thread, args=(input_path, gen_config, var_config, output_path, fonts), daemon=True).start()
 
         except Exception as e:
             self.generate_btn.config(state="normal")
             self.status_var.set("Error")
             messagebox.showerror("Error", f"An error occurred:\n{str(e)}")
 
-    def _run_generation_thread(self, input_path, gen_config, var_config, output_path):
+    def _run_generation_thread(self, input_path, gen_config, var_config, output_path, fonts):
         try:
-            # Find fonts in current directory
-            fonts = [f for f in os.listdir('.') if f.endswith('.ttf')]
-            if not fonts:
-                if sys.platform == "win32": fonts = ["C:\\Windows\\Fonts\\arial.ttf"]
-                elif sys.platform == "darwin": fonts = ["/Library/Fonts/Arial.ttf"]
-                else: fonts = ["/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"]
-
             generator = HandwritingGenerator(
                 font_paths=fonts,
                 base_font_size=gen_config['base_font_size'],

@@ -7,7 +7,7 @@ PAPER_SIZES = {
 DPI = 300
 MARGINS = (0.5, 0.25, 0.5, 0.25)  # Left, Top, Right, Bottom (inches)
 BASE_FONT_SIZE = 13.5
-LINE_SPACING = 1  # Spacing between lines (multiplier of font size)
+LINE_SPACING = 1.3  # Spacing between lines (multiplier of font size)
 
 # Handwriting Variance Settings
 VARIANCE = {
