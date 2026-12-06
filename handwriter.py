@@ -103,33 +103,39 @@ class HandwritingGenerator:
             from pypdf import PdfReader
         except ImportError:
             raise ImportError("Please install pypdf to use .pdf files: pip install pypdf")
-            
+
         reader = PdfReader(path)
         full_text = []
         for page in reader.pages:
-            text = page.extract_text()
+            try:
+                # Layout mode lets pypdf reconstruct spaces between adjacent
+                # text fragments; visitor callbacks do not reliably include
+                # those spaces.
+                text = page.extract_text(extraction_mode="layout")
+            except TypeError:
+                # extraction_mode is not available in older supported pypdf
+                # versions. Their default extraction still supplies its own
+                # spacing, which we preserve while reflowing its rows.
+                text = page.extract_text()
             if text:
-                # Reflow text: join lines that are likely part of the same paragraph.
-                # This fixes the "short lines" or "1 word per line" issue common with PDF extraction.
-                lines = text.splitlines()
-                cleaned_paragraphs = []
-                current_para = []
-
-                for line in lines:
-                    stripped = line.strip()
-                    if not stripped:
-                        # Empty line indicates paragraph break
-                        if current_para:
-                            cleaned_paragraphs.append(" ".join(current_para))
-                            current_para = []
-                    else:
-                        current_para.append(stripped)
-                
-                if current_para:
-                    cleaned_paragraphs.append(" ".join(current_para))
-                
-                full_text.append("\n".join(cleaned_paragraphs))
+                full_text.append(self._reflow_pdf_text(text))
         return "\n".join(full_text)
+
+    @staticmethod
+    def _reflow_pdf_text(text: str) -> str:
+        """Join wrapped rows while retaining paragraph breaks from blank rows."""
+        paragraphs = []
+        current_paragraph = []
+        for line in text.splitlines():
+            stripped = line.strip()
+            if stripped:
+                current_paragraph.append(stripped)
+            elif current_paragraph:
+                paragraphs.append(" ".join(current_paragraph))
+                current_paragraph = []
+        if current_paragraph:
+            paragraphs.append(" ".join(current_paragraph))
+        return "\n\n".join(paragraphs)
 
     def convert_file_to_pdf(self, input_txt_path: str, output_pdf_path: str, background_image: Optional[Image.Image] = None):
         """
