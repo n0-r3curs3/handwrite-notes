@@ -51,3 +51,17 @@ python gui.py
 1.  **Input File**: Select a `.txt`, `.docx`, or `.pdf` file containing the text you want to convert.
 2.  **Settings**: Adjust font size, spacing, and "messiness" (variance) using the sliders. Line spacing defaults to 1.3× the font size. The Fonts menu starts with all available `.ttf` fonts selected (for mixed handwriting); choose any subset to restrict generation to those fonts.
 3.  **Generate**: Click "Generate PDF". You will be asked where to save the output file.
+
+## Demo / Screenshots
+
+**Interface**
+
+![Handwriting Generator interface](gh-imgs/UI.png)
+
+**Sample input**
+
+![Sample input text](gh-imgs/input.png)
+
+**Generated output**
+
+![Generated handwriting output](gh-imgs/output.png)
