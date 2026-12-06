@@ -119,23 +119,22 @@ class HandwritingGenerator:
                 text = page.extract_text()
             if text:
                 full_text.append(self._reflow_pdf_text(text))
-        return "\n".join(full_text)
+        return "\n\n".join(full_text)
 
     @staticmethod
     def _reflow_pdf_text(text: str) -> str:
-        """Join wrapped rows while retaining paragraph breaks from blank rows."""
-        paragraphs = []
-        current_paragraph = []
+        """Preserve layout rows and paragraph breaks from PDF extraction."""
+        rows = []
+        blank_rows = 0
         for line in text.splitlines():
             stripped = line.strip()
             if stripped:
-                current_paragraph.append(stripped)
-            elif current_paragraph:
-                paragraphs.append(" ".join(current_paragraph))
-                current_paragraph = []
-        if current_paragraph:
-            paragraphs.append(" ".join(current_paragraph))
-        return "\n\n".join(paragraphs)
+                rows.append(stripped)
+                blank_rows = 0
+            elif rows and blank_rows == 0:
+                rows.append("")
+                blank_rows += 1
+        return "\n".join(rows)
 
     def convert_file_to_pdf(self, input_txt_path: str, output_pdf_path: str, background_image: Optional[Image.Image] = None):
         """
