@@ -89,6 +89,17 @@ class HandwritingGUI:
             )
         self.update_font_button()
         r += 1
+
+        ttk.Label(gen_frame, text="Glyph variation:").grid(row=r, column=0, padx=5, pady=2, sticky="w")
+        self.glyph_mode_var = tk.StringVar(value="font_only")
+        glyph_mode_combo = ttk.Combobox(
+            gen_frame,
+            textvariable=self.glyph_mode_var,
+            state="readonly",
+            values=("glyph_only", "font_only", "both"),
+        )
+        glyph_mode_combo.grid(row=r, column=1, padx=5, pady=2, sticky="ew")
+        r += 1
         
         # Margins
         ttk.Label(gen_frame, text="Margins (L, T, R, B):").grid(row=r, column=0, padx=5, pady=2, sticky="w")
@@ -278,7 +289,8 @@ class HandwritingGUI:
             'CANVAS_SIZE': [v.get() for v in self.canvas_vars],
             'VARIANCE': {k: v.get() for k, v in self.variance_vars.items()},
             'INK_PRESSURE': (self.ink_min.get(), self.ink_max.get()),
-            'FONTS': [os.path.basename(path) for path in self.selected_font_paths()]
+            'FONTS': [os.path.basename(path) for path in self.selected_font_paths()],
+            'GLYPH_MODE': self.glyph_mode_var.get(),
         }
 
     def save_config(self):
@@ -336,6 +348,9 @@ class HandwritingGUI:
                     for selected in self.font_vars.values():
                         selected.set(True)
                     self.update_font_button()
+
+            if data.get('GLYPH_MODE') in {'glyph_only', 'font_only', 'both'}:
+                self.glyph_mode_var.set(data['GLYPH_MODE'])
                 
         except Exception as e:
             messagebox.showerror("Error", f"Failed to load config: {e}")
@@ -360,6 +375,7 @@ class HandwritingGUI:
         for selected in self.font_vars.values():
             selected.set(True)
         self.update_font_button()
+        self.glyph_mode_var.set("font_only")
 
     def generate(self):
         try:
@@ -404,14 +420,14 @@ class HandwritingGUI:
             self.generate_btn.config(state="disabled")
             
             # Run generation in a separate thread to keep GUI responsive
-            threading.Thread(target=self._run_generation_thread, args=(input_path, gen_config, var_config, output_path, fonts), daemon=True).start()
+            threading.Thread(target=self._run_generation_thread, args=(input_path, gen_config, var_config, output_path, fonts, self.glyph_mode_var.get()), daemon=True).start()
 
         except Exception as e:
             self.generate_btn.config(state="normal")
             self.status_var.set("Error")
             messagebox.showerror("Error", f"An error occurred:\n{str(e)}")
 
-    def _run_generation_thread(self, input_path, gen_config, var_config, output_path, fonts):
+    def _run_generation_thread(self, input_path, gen_config, var_config, output_path, fonts, glyph_mode="font_only"):
         try:
             generator = HandwritingGenerator(
                 font_paths=fonts,
@@ -420,7 +436,8 @@ class HandwritingGUI:
                 dpi=gen_config['dpi'],
                 margins=gen_config['margins'],
                 line_spacing=gen_config['line_spacing'],
-                variance=var_config
+                variance=var_config,
+                glyph_mode=glyph_mode
             )
             
             generator.convert_file_to_pdf(input_path, output_path)

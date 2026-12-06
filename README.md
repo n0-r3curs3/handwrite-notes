@@ -25,6 +25,12 @@ A local Tkinter app that converts `.txt`, Word (`.docx`), and text-extractable P
 
     *(Note: If you are on macOS and `pip` command is not found, try `pip3`)*
 
+    Optional glyph-level alternates require `fonttools` and `freetype-py`:
+
+    ```bash
+    pip install -r requirements-glyphs.txt
+    ```
+
 ## How to Run
 
 ### macOS
@@ -57,7 +63,8 @@ python gui.py
 
 1.  **Input File**: Select a `.txt`, `.docx`, or `.pdf` file containing the text you want to convert.
 2.  **Settings**: Adjust page/layout settings and handwriting variation. Variance sliders have editable value entries. Base font size, line spacing, DPI, margins, canvas size, and ink pressure are entries rather than sliders; paper size and fonts are selectors. The settings area scrolls, while the action buttons and status stay outside it.
-3.  **Generate**: Click "Generate PDF". You will be asked where to save the output file.
+3.  **Glyph variation**: Choose `font_only`, `glyph_only`, or `both`. Glyph alternates need the optional dependencies and supported OpenType font features.
+4.  **Generate**: Click "Generate PDF". You will be asked where to save the output file.
 
 ### Page and layout controls
 

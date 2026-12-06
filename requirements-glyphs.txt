@@ -1,0 +1,3 @@
+# Optional glyph-variation support. Base installation does not require these.
+fonttools
+freetype-py
