@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f1e9">
+    <meta name="description" content="Offline-first handwriting capture and project workspace.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+    <title>Inkform Studio</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Inkform Studio home">
+        <span class="brand-mark" aria-hidden="true">I</span>
+        <span><strong>Inkform</strong><small>LOCAL TYPE STUDIO</small></span>
+      </a>
+      <p id="connection-status" class="connection" role="status" aria-live="polite">Starting local workspace…</p>
+      <button id="install-app" class="button button-quiet" type="button" hidden>Install app</button>
+    </header>
+
+    <div class="workspace">
+      <aside class="project-rail" aria-label="Project library">
+        <div class="rail-heading">
+          <div>
+            <p class="eyebrow">YOUR WORKSPACE</p>
+            <h1>Projects</h1>
+          </div>
+          <button id="new-project" class="button button-small" type="button">New</button>
+        </div>
+        <div class="rail-actions">
+          <button id="duplicate-project" class="button button-quiet" type="button">Duplicate</button>
+          <button id="delete-project" class="button button-quiet" type="button">Delete</button>
+        </div>
+        <label class="field-label" for="project-list">Saved locally</label>
+        <ul id="project-list" class="project-list" aria-label="Saved projects"></ul>
+        <p class="rail-note">Projects stay in this browser. Export a JSON backup to move work between browser and desktop.</p>
+      </aside>
+
+      <main class="studio">
+        <section class="project-heading" aria-labelledby="family-name">
+          <div class="project-title-group">
+            <p class="eyebrow">HANDWRITING PROJECT</p>
+            <label class="sr-only" for="family-name">Font family name</label>
+            <input id="family-name" class="family-name" maxlength="128" value="Untitled handwriting">
+          </div>
+          <div class="project-actions">
+            <button id="import-project" class="button button-quiet" type="button">Open JSON</button>
+            <button id="save-local" class="button button-quiet" type="button">Save locally</button>
+            <button id="export-project" class="button button-primary" type="button">Export project</button>
+            <button id="export-ttf" class="button button-quiet" type="button">Export TTF</button>
+            <button id="export-otf" class="button button-quiet" type="button">Export OTF</button>
+            <input id="project-file" class="sr-only" type="file" accept="application/json,.json" aria-label="Open Inkform project JSON">
+          </div>
+        </section>
+
+        <section class="editor-grid" aria-label="Glyph editor">
+          <div class="drawing-column">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">CAPTURE</p>
+                <h2>Draw a glyph</h2>
+              </div>
+              <span id="capture-hint" class="hint">Mouse, stylus, or touch</span>
+            </div>
+            <div class="canvas-frame">
+              <canvas id="drawing-canvas" aria-label="Handwriting drawing area" aria-describedby="drawing-instructions" role="img" tabindex="0"></canvas>
+              <span class="canvas-corner canvas-corner-top" aria-hidden="true"></span>
+              <span class="canvas-corner canvas-corner-bottom" aria-hidden="true"></span>
+            </div>
+            <p id="drawing-instructions" class="hint">Keyboard: focus drawing area, press Space to start or finish a stroke, then use arrow keys to draw.</p>
+            <div class="drawing-toolbar">
+              <div class="character-control">
+                <label for="character-input">Character</label>
+                <input id="character-input" maxlength="2" value="a" autocomplete="off" aria-describedby="character-help">
+                <span id="character-help" class="hint">One Unicode character</span>
+              </div>
+              <div class="button-row">
+                <button id="undo-stroke" class="button button-quiet" type="button">Undo stroke</button>
+                <button id="clear-canvas" class="button button-quiet" type="button">Clear</button>
+                <button id="save-variant" class="button button-primary" type="button">Save as variant</button>
+              </div>
+            </div>
+            <p id="editor-status" class="editor-status" role="status" aria-live="polite">Draw in the paper area to capture a sample.</p>
+          </div>
+
+          <aside class="side-column">
+            <section class="side-card" aria-labelledby="variants-heading">
+              <div class="section-heading compact">
+                <div>
+                  <p class="eyebrow">GLYPH LIBRARY</p>
+                  <h2 id="variants-heading">Variants <span id="variant-count">0/5</span></h2>
+                </div>
+              </div>
+              <ul id="variant-list" class="variant-list" aria-label="Character variants"></ul>
+              <p class="side-note">Choose a sample to preview. Set one default for desktop compatibility.</p>
+            </section>
+
+            <section class="side-card scan-card" aria-labelledby="scan-heading">
+              <p class="eyebrow">IMAGE INPUT</p>
+              <h2 id="scan-heading">Import a scan</h2>
+              <p>Trace a cropped PNG, JPEG, or WebP image, or review cells from a local PDF scan.</p>
+              <label class="button button-quiet file-button" for="scan-file">Choose image</label>
+              <input id="scan-file" class="sr-only" type="file" accept="image/png,image/jpeg,image/webp">
+              <label class="button button-quiet file-button" for="scan-pdf">Review scanned PDF</label>
+              <input id="scan-pdf" class="sr-only" type="file" accept="application/pdf,.pdf">
+              <p id="scan-status" class="hint" role="status" aria-live="polite">Original image stays in the project.</p>
+            </section>
+          </aside>
+        </section>
+
+        <section class="template-card" aria-labelledby="template-heading">
+          <div>
+            <p class="eyebrow">PAPER WORKFLOW</p>
+            <h2 id="template-heading">Make a printable sheet</h2>
+            <p>Download a vector SVG with registration marks and sample boxes. Print at 100%; scan import remains one crop at a time.</p>
+          </div>
+          <div class="template-controls">
+            <label>
+              <span>Characters</span>
+              <input id="template-characters" value="abc" maxlength="120">
+            </label>
+            <label>
+              <span>Samples each</span>
+              <select id="template-variants">
+                <option value="1">1 sample</option>
+                <option value="2">2 samples</option>
+                <option value="3" selected>3 samples</option>
+                <option value="4">4 samples</option>
+                <option value="5">5 samples</option>
+              </select>
+            </label>
+            <button id="make-template" class="button button-accent" type="button">Download print sheet</button>
+          </div>
+        </section>
+        <dialog id="pdf-review" class="pdf-review" aria-labelledby="pdf-review-title">
+          <div class="pdf-review-heading">
+            <div>
+              <p class="eyebrow">LOCAL PDF REVIEW</p>
+              <h2 id="pdf-review-title">Review scanned page</h2>
+            </div>
+            <button id="close-pdf-review" class="button button-quiet" type="button">Close</button>
+          </div>
+          <p id="pdf-review-status" class="hint" role="status" aria-live="polite">Select a cell by dragging over handwriting.</p>
+          <div class="pdf-page-controls">
+            <button id="pdf-page-prev" class="button button-quiet" type="button">Previous page</button>
+            <label>Page <input id="pdf-page-number" type="number" min="1" value="1"></label>
+            <span id="pdf-page-count" class="hint"></span>
+            <button id="pdf-page-next" class="button button-quiet" type="button">Next page</button>
+          </div>
+          <div class="pdf-canvas-frame">
+            <canvas id="pdf-page-canvas" aria-label="Rendered PDF page. Drag to select handwriting crop."></canvas>
+            <div id="pdf-crop-selection" class="pdf-crop-selection" hidden></div>
+          </div>
+          <div class="pdf-review-controls">
+            <label>Character <input id="pdf-character" maxlength="2" value="a" autocomplete="off"></label>
+            <label>Ink threshold <input id="pdf-threshold" type="range" min="32" max="240" value="180"></label>
+            <button id="pdf-preview-crop" class="button button-quiet" type="button">Review crop</button>
+            <button id="pdf-import-crop" class="button button-primary" type="button" disabled>Import reviewed glyph</button>
+          </div>
+          <div class="pdf-crop-preview">
+            <canvas id="pdf-crop-canvas" aria-label="Reviewed handwriting crop preview"></canvas>
+            <p id="pdf-crop-warning" class="hint">Select a crop, then review extraction before importing.</p>
+          </div>
+        </dialog>
+        <footer class="workspace-footer">
+          <span>Local-first · no account · no remote assets</span>
+          <span id="save-status" role="status" aria-live="polite">Not saved</span>
+        </footer>
+      </main>
+    </div>
+    <noscript>This local workspace needs JavaScript enabled.</noscript>
+  </body>
+</html>

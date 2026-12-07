@@ -1,0 +1,1726 @@
+{
+  "schema_version": 7,
+  "project_id": "5daec41e-edf6-4b7b-a0c6-9a96c34799d9",
+  "metadata": {
+    "family": "Inkform Synthetic Example",
+    "style": "Regular",
+    "designer": "Inkform synthetic test fixture",
+    "copyright": "Copyright 2026 Inkform synthetic test fixture",
+    "version": "1.000",
+    "license": "Synthetic test fixture; not for redistribution"
+  },
+  "characters": {
+    " ": {
+      "variants": [
+        {
+          "id": "9f176567-220a-4740-9f4f-0ed924b378c7",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.32,
+                0.2
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        }
+      ],
+      "default_variant_id": "9f176567-220a-4740-9f4f-0ed924b378c7"
+    },
+    "!": {
+      "variants": [
+        {
+          "id": "5ed065c3-ce57-4079-8d3b-90a413e99477",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.32,
+                0.2
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        }
+      ],
+      "default_variant_id": "5ed065c3-ce57-4079-8d3b-90a413e99477"
+    },
+    ",": {
+      "variants": [
+        {
+          "id": "ad202188-5f31-479b-8342-a3c444978736",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.32,
+                0.2
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        }
+      ],
+      "default_variant_id": "ad202188-5f31-479b-8342-a3c444978736"
+    },
+    ".": {
+      "variants": [
+        {
+          "id": "94431cc3-53e9-42c7-af54-b6fbc472be7d",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.32,
+                0.2
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        }
+      ],
+      "default_variant_id": "94431cc3-53e9-42c7-af54-b6fbc472be7d"
+    },
+    "0": {
+      "variants": [
+        {
+          "id": "a6874939-91ca-4f4a-908e-b35feb2bcb96",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.32,
+                0.2
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        }
+      ],
+      "default_variant_id": "a6874939-91ca-4f4a-908e-b35feb2bcb96"
+    },
+    "1": {
+      "variants": [
+        {
+          "id": "b9858787-4aaf-48b2-bb00-6a5832dd52b0",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.32,
+                0.2
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        }
+      ],
+      "default_variant_id": "b9858787-4aaf-48b2-bb00-6a5832dd52b0"
+    },
+    "2": {
+      "variants": [
+        {
+          "id": "0713cf9d-c1de-4844-9210-ee609a2c952c",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.32,
+                0.2
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        }
+      ],
+      "default_variant_id": "0713cf9d-c1de-4844-9210-ee609a2c952c"
+    },
+    "3": {
+      "variants": [
+        {
+          "id": "e66b5dcb-459f-4829-9ca2-a58d51ff9cb0",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.32,
+                0.2
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        }
+      ],
+      "default_variant_id": "e66b5dcb-459f-4829-9ca2-a58d51ff9cb0"
+    },
+    "4": {
+      "variants": [
+        {
+          "id": "5a58072a-88da-4009-b6ea-ac50a5e8be83",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.32,
+                0.2
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        }
+      ],
+      "default_variant_id": "5a58072a-88da-4009-b6ea-ac50a5e8be83"
+    },
+    "5": {
+      "variants": [
+        {
+          "id": "32af19b4-f35b-495f-aa07-bf158b46e4da",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.32,
+                0.2
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        }
+      ],
+      "default_variant_id": "32af19b4-f35b-495f-aa07-bf158b46e4da"
+    },
+    "A": {
+      "variants": [
+        {
+          "id": "001f1294-f8ad-4ccc-b7dd-7e7e9c303fd3",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.32,
+                0.2
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        }
+      ],
+      "default_variant_id": "001f1294-f8ad-4ccc-b7dd-7e7e9c303fd3"
+    },
+    "E": {
+      "variants": [
+        {
+          "id": "f901bb4e-4014-44b6-ac4d-1c3a61b3a793",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.32,
+                0.2
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        }
+      ],
+      "default_variant_id": "f901bb4e-4014-44b6-ac4d-1c3a61b3a793"
+    },
+    "M": {
+      "variants": [
+        {
+          "id": "38ba4319-5d5d-4f2f-b877-3686cc22c8ea",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.32,
+                0.2
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        }
+      ],
+      "default_variant_id": "38ba4319-5d5d-4f2f-b877-3686cc22c8ea"
+    },
+    "P": {
+      "variants": [
+        {
+          "id": "83c93266-72d8-48d9-89a6-0ba76d39b8c2",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.32,
+                0.2
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        }
+      ],
+      "default_variant_id": "83c93266-72d8-48d9-89a6-0ba76d39b8c2"
+    },
+    "V": {
+      "variants": [
+        {
+          "id": "654ab1aa-1d5b-4d06-a99a-0a49b1e7221a",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.32,
+                0.2
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        }
+      ],
+      "default_variant_id": "654ab1aa-1d5b-4d06-a99a-0a49b1e7221a"
+    },
+    "a": {
+      "variants": [
+        {
+          "id": "2bd30cb8-0e08-45cf-924f-838a25401e95",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.32,
+                0.2
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        },
+        {
+          "id": "74b00c34-3249-47ca-8c01-3c6b90898eec",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.34,
+                0.30000000000000004
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        }
+      ],
+      "default_variant_id": "2bd30cb8-0e08-45cf-924f-838a25401e95"
+    },
+    "b": {
+      "variants": [
+        {
+          "id": "e3377643-2fe7-4282-89e4-a7511102c45e",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.32,
+                0.2
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        },
+        {
+          "id": "6d64d0b7-83b9-493c-a17a-9ea69f7cc1dd",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.34,
+                0.30000000000000004
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        }
+      ],
+      "default_variant_id": "e3377643-2fe7-4282-89e4-a7511102c45e"
+    },
+    "c": {
+      "variants": [
+        {
+          "id": "9f037910-ef7c-4022-b95b-95e607119deb",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.32,
+                0.2
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        },
+        {
+          "id": "215b988d-8a4b-4fed-8102-fb898b08d2df",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.34,
+                0.30000000000000004
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        },
+        {
+          "id": "07c33145-affa-4f57-9aae-f3d6dea6712a",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.36,
+                0.4
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        }
+      ],
+      "default_variant_id": "9f037910-ef7c-4022-b95b-95e607119deb"
+    },
+    "d": {
+      "variants": [
+        {
+          "id": "c2b91452-d64d-426d-b70e-6d5aeecc14d1",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.32,
+                0.2
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        },
+        {
+          "id": "e3faf89f-e2c6-4c9b-833a-f13b7c93a837",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.34,
+                0.30000000000000004
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        },
+        {
+          "id": "f1288570-3004-45b7-aac7-5d1b00ed7c71",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.36,
+                0.4
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        },
+        {
+          "id": "4bdb0050-6da5-4a89-8dbd-3ed5e660e4f2",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.38,
+                0.2
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        }
+      ],
+      "default_variant_id": "c2b91452-d64d-426d-b70e-6d5aeecc14d1"
+    },
+    "e": {
+      "variants": [
+        {
+          "id": "52d5e2a4-88bb-4166-b93e-76a95555edbe",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.32,
+                0.2
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        },
+        {
+          "id": "92619d03-d9e8-426c-998d-4ce6712d018a",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.34,
+                0.30000000000000004
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        },
+        {
+          "id": "53114ce9-7e17-433c-b85a-2f6afc60b4ff",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.36,
+                0.4
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        },
+        {
+          "id": "5357d5e0-0a32-4eef-9f33-f53be2f7ea7d",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.38,
+                0.2
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        },
+        {
+          "id": "0259cdc3-16ec-4b2a-9f6a-471c5e08fd37",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.4,
+                0.30000000000000004
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        }
+      ],
+      "default_variant_id": "52d5e2a4-88bb-4166-b93e-76a95555edbe"
+    },
+    "i": {
+      "variants": [
+        {
+          "id": "2f399138-8db2-4a88-bbc2-ced7d150c602",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.32,
+                0.2
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        }
+      ],
+      "default_variant_id": "2f399138-8db2-4a88-bbc2-ced7d150c602"
+    },
+    "k": {
+      "variants": [
+        {
+          "id": "e59a1eca-5eb0-44d0-a46b-245110323995",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.32,
+                0.2
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        }
+      ],
+      "default_variant_id": "e59a1eca-5eb0-44d0-a46b-245110323995"
+    },
+    "l": {
+      "variants": [
+        {
+          "id": "a7510d4a-cf81-4df6-bc8d-a76d606ae473",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.32,
+                0.2
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        }
+      ],
+      "default_variant_id": "a7510d4a-cf81-4df6-bc8d-a76d606ae473"
+    },
+    "n": {
+      "variants": [
+        {
+          "id": "3ecf404a-fc12-4ca1-a488-b8cdb6f2e51c",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.32,
+                0.2
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        }
+      ],
+      "default_variant_id": "3ecf404a-fc12-4ca1-a488-b8cdb6f2e51c"
+    },
+    "o": {
+      "variants": [
+        {
+          "id": "476f2e7e-f087-4102-826e-a2bbb711f2ab",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.32,
+                0.2
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        }
+      ],
+      "default_variant_id": "476f2e7e-f087-4102-826e-a2bbb711f2ab"
+    },
+    "p": {
+      "variants": [
+        {
+          "id": "d526567b-91d2-4ca8-aa57-4c44f1a2b7cb",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.32,
+                0.2
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        }
+      ],
+      "default_variant_id": "d526567b-91d2-4ca8-aa57-4c44f1a2b7cb"
+    },
+    "r": {
+      "variants": [
+        {
+          "id": "d33bbfa6-f3e6-48be-b63c-e2eb8908da05",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.32,
+                0.2
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        }
+      ],
+      "default_variant_id": "d33bbfa6-f3e6-48be-b63c-e2eb8908da05"
+    },
+    "s": {
+      "variants": [
+        {
+          "id": "ce827f32-1f3a-441e-8220-d8b27632d06a",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.32,
+                0.2
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        }
+      ],
+      "default_variant_id": "ce827f32-1f3a-441e-8220-d8b27632d06a"
+    },
+    "Ñ": {
+      "variants": [
+        {
+          "id": "595e0bf5-4d38-424e-b1ab-29fcf0133cdf",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.32,
+                0.2
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ],
+            [
+              [
+                0.3,
+                0.12
+              ],
+              [
+                0.5,
+                0.05
+              ],
+              [
+                0.7,
+                0.12
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        }
+      ],
+      "default_variant_id": "595e0bf5-4d38-424e-b1ab-29fcf0133cdf"
+    },
+    "ñ": {
+      "variants": [
+        {
+          "id": "c9253f75-aa98-4062-b9f5-b762a22282f5",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.32,
+                0.2
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ],
+            [
+              [
+                0.3,
+                0.12
+              ],
+              [
+                0.5,
+                0.05
+              ],
+              [
+                0.7,
+                0.12
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        },
+        {
+          "id": "fcdafaa9-2692-48f6-a7b2-b87011f8a1f0",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.34,
+                0.30000000000000004
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ],
+            [
+              [
+                0.3,
+                0.12
+              ],
+              [
+                0.5,
+                0.05
+              ],
+              [
+                0.7,
+                0.12
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        }
+      ],
+      "default_variant_id": "c9253f75-aa98-4062-b9f5-b762a22282f5"
+    },
+    "₱": {
+      "variants": [
+        {
+          "id": "bacea991-dd8f-4e8b-a999-c201166682df",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.85
+              ],
+              [
+                0.32,
+                0.2
+              ],
+              [
+                0.65,
+                0.55
+              ],
+              [
+                0.88,
+                0.85
+              ]
+            ]
+          ],
+          "include": true,
+          "advance_width": 800,
+          "left_bearing": 50,
+          "right_bearing": 50,
+          "transform": {
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "rotation_degrees": 0.0
+          }
+        }
+      ],
+      "default_variant_id": "bacea991-dd8f-4e8b-a999-c201166682df"
+    }
+  },
+  "template_manifests": [],
+  "editor_drafts": {},
+  "active_character": null,
+  "kerning_pairs": [
+    {
+      "left": "A",
+      "right": "V",
+      "value": -55
+    }
+  ]
+}

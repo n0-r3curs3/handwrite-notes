@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "project_id": "f82e9469-b88c-4277-ab76-07b7f7a5c167",
+  "metadata": {
+    "family": "Inkform Sample (synthetic)",
+    "style": "Regular",
+    "designer": "Synthetic test fixture, not human handwriting"
+  },
+  "characters": {
+    "a": {
+      "variants": [
+        {
+          "id": "7f54965b-8a97-4b65-b206-0236f111738b",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.15,
+                0.85
+              ],
+              [
+                0.22,
+                0.25
+              ],
+              [
+                0.5,
+                0.65
+              ],
+              [
+                0.78,
+                0.25
+              ],
+              [
+                0.85,
+                0.85
+              ]
+            ]
+          ],
+          "include": true
+        },
+        {
+          "id": "6d1a6b66-06e1-4e5c-ac34-69623372d884",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.12,
+                0.78
+              ],
+              [
+                0.27,
+                0.2
+              ],
+              [
+                0.52,
+                0.7
+              ],
+              [
+                0.72,
+                0.3
+              ],
+              [
+                0.88,
+                0.82
+              ]
+            ]
+          ],
+          "include": true
+        }
+      ],
+      "default_variant_id": "7f54965b-8a97-4b65-b206-0236f111738b"
+    },
+    "ñ": {
+      "variants": [
+        {
+          "id": "b0477c6b-b95a-4a46-8293-1f6da291396a",
+          "source": "drawn",
+          "strokes": [
+            [
+              [
+                0.18,
+                0.7
+              ],
+              [
+                0.3,
+                0.2
+              ],
+              [
+                0.75,
+                0.7
+              ]
+            ],
+            [
+              [
+                0.4,
+                0.1
+              ],
+              [
+                0.45,
+                0.08
+              ]
+            ]
+          ],
+          "include": true
+        }
+      ],
+      "default_variant_id": "b0477c6b-b95a-4a46-8293-1f6da291396a"
+    }
+  },
+  "template_manifests": []
+}

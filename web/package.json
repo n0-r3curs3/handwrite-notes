@@ -1,0 +1,21 @@
+{
+  "name": "inkform-browser",
+  "version": "1.0.0",
+  "description": "Offline browser handwriting-to-font workspace",
+  "type": "module",
+  "scripts": {
+    "vendor": "node scripts/vendor-assets.mjs",
+    "test": "node --test tests/*.test.mjs && playwright test",
+    "test:browser": "playwright test",
+    "test:contracts": "node --test tests/*.test.mjs",
+    "test:install": "playwright install chromium"
+  },
+  "dependencies": {
+    "harfbuzzjs": "1.6.4",
+    "pdfjs-dist": "4.10.38",
+    "pyodide": "0.27.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}

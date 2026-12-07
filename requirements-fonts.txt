@@ -1,0 +1,2 @@
+# Required only for TTF/OTF construction and structural inspection.
+fonttools==4.58.0

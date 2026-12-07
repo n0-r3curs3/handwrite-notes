@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Inkform Studio",
+  "short_name": "Inkform",
+  "description": "Offline-first handwriting capture and project workspace.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f1e9",
+  "theme_color": "#f4f1e9",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

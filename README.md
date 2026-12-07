@@ -1,109 +1,84 @@
-# Handwriting Generator
+# Meletiq Inkform — local prototype
 
-A local Tkinter app that converts `.txt`, Word (`.docx`), and text-extractable PDF (`.pdf`) files into a new handwriting-style PDF. The bundled `fonts/Better20-Regular.ttf` (font family **Better 20 Regular**) is the only local TTF included. The app selects all TTF files it finds in the `fonts/` directory by default and randomly chooses among selected fonts for each character, so mixed-font output appears when multiple fonts are available and selected. You can add other TTF files to `fonts/`.
+This repository now contains a separate desktop handwriting-font workflow alongside the original text-to-handwriting PDF application. Inkform stores local projects, captures vector strokes, creates printable templates, imports cropped scan images, manages up to five variants per character, and has FontTools-based TTF/CFF OTF export code.
 
-### Features and limitations
+This is not yet a production release. Example TTF and CFF OTF binaries now have FontTools structural and checksum reports, plus local HarfBuzz shaping checks. Real-photo scan alignment and broad platform compatibility remain unverified. See [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) and [TESTING.md](TESTING.md).
 
-* Randomizes font size, letter and word spacing, line indentation, character rotation, word and character vertical position, line drift, and ink pressure. There is no random-seed control.
-* PDF pages are reflowed from extracted text; the source layout is not preserved. There is no OCR, so scanned image PDFs will not yield text.
-* DOCX paragraph and list text is extracted, but DOCX tables are not.
-* If no local TTF is found, the app uses a system-font fallback; it does not discover all system fonts.
+## Install and run
 
-## Prerequisites
-
-*   **Python 3.x**: Make sure Python is installed on your system.
-
-## Installation
-
-1.  Open your Terminal (macOS) or Command Prompt (Windows).
-2.  Navigate to the project folder.
-3.  Install the required libraries by running:
-
-    ```bash
-    pip install Pillow python-docx pypdf
-    ```
-
-    *(Note: If you are on macOS and `pip` command is not found, try `pip3`)*
-
-    Optional glyph-level alternates require `fonttools` and `freetype-py`:
-
-    ```bash
-    pip install -r requirements-glyphs.txt
-    ```
-
-## How to Run
-
-### macOS
-
-**Option 1: Clickable Launcher (Recommended)**
-1.  **First time setup only**: You need to grant permission to the launcher script. Open Terminal, navigate to this folder, and run:
-    ```bash
-    chmod +x run_gui.command
-    ```
-2.  Double-click **`run_gui.command`** in Finder.
-
-**Option 2: Via Terminal**
-Run the following command in the project folder:
-```bash
-python3 gui.py
-```
-
-### Windows
-
-**Option 1: Clickable Launcher**
-Double-click **`run_gui.bat`**.
-
-**Option 2: Via Command Prompt**
-Run the following command in the project folder:
-```bash
-python gui.py
-```
-
-## Usage
-
-1.  **Input File**: Select a `.txt`, `.docx`, or `.pdf` file containing the text you want to convert.
-2.  **Settings**: Adjust page/layout settings and handwriting variation. Variance sliders have editable value entries. Base font size, line spacing, DPI, margins, canvas size, and ink pressure are entries rather than sliders; paper size and fonts are selectors. The settings area scrolls, while the action buttons and status stay outside it.
-3.  **Glyph variation**: Choose `font_only`, `glyph_only`, or `both`. `font_only` randomly chooses among selected fonts that support each character. `glyph_only` uses the first selected font that supports each character and varies glyphs through supported OpenType alternates. `both` randomizes font selection and uses glyph alternates. If no selected font supports a character, the app tries its system-font fallback. Alternates are read from `salt`, `aalt`, and `ss01`–`ss20` features; fonts without applicable alternates render normally. Glyph alternates require optional dependencies and supported font features.
-4.  **Generate**: Click "Generate PDF". You will be asked where to save the output file.
-
-To run focused glyph-mode tests:
+Use Python 3.10 or newer with Tk support. Install dependencies from a local wheelhouse for offline setup, or use network access once:
 
 ```bash
-python -m unittest test_glyph_modes
+python -m pip install -r requirements.txt -r requirements-fonts.txt
+python inkform_gui.py
 ```
 
-### Page and layout controls
+Original PDF renderer remains available with `python gui.py`.
 
-| Control | Default | What it does |
-| --- | --- | --- |
-| Paper size | A4 | Select A4, A5, or Custom. |
-| Canvas size | 2480 × 3508 px | Output canvas dimensions; this is A4 at 300 DPI. |
-| DPI | 300 | Output resolution. |
-| Margins (left / top / right / bottom) | 0.5 / 0.25 / 0.5 / 0.25 in | Set the page margins on each side. |
-| Base font size | 13.5 pt | Sets the nominal character size. |
-| Line spacing | 1.3× | Sets spacing between lines as a multiplier of the font size. |
-| Fonts | All discovered local TTF files selected | The bundled font is Better 20 Regular. The app discovers TTF files in `fonts/`, not all system fonts. Each character randomly uses a selected font; multiple selected/available fonts can produce mixed-font handwriting. If no local font is found, a system fallback is used. |
+The separate offline browser edition is in [`web/`](web/README.md). Serve it from a local secure origin with `python -m http.server 8000 --directory web`.
 
-### Handwriting variation controls
+## Inkform workflow
 
-These controls set the amount or range of random variation around the layout settings. Their defaults are:
+1. Draw one sample in canvas and choose **Save variant**. Capture stores normalized x/y and optional normalized pressure; ordinary Tk events use neutral pressure because Tk exposes no standard pressure field.
+2. Change character, then save more samples. The project model rejects a sixth variant.
+3. Generate a one-to-five-sample A4 or Letter template. Save project afterward to retain its page and cell manifest.
+4. For filled templates, choose **Review template page**, select scan file, manifest, scan-page number, and matching template-page number. Inkform renders PDF pages locally with `pdftoppm`, detects four registration marks, corrects perspective, segments known cells, and shows warnings before import. Rendering, extraction, threshold rescans, and crop tracing run in cancellable background tasks.
+5. For an individual crop, choose **Import scan** and assign its Unicode character. This preserves the original image in project data. Image decoding and tracing run in a cancellable background task.
+6. Inkform autosaves project and per-character editor drafts locally after edits. On startup, choose whether to recover. Save portable JSON projects or ZIP backups for user-managed copies.
+7. Use **Metrics** for advance width and left/right bearings. Use **Transform** for non-destructive scale, position, and rotation. Use **Kerning** for manual character-pair spacing.
+8. Export TTF or OTF. Export runs in a background thread with progress and cancellation. FontTools structural and checksum validation, plus available HarfBuzz shaping checks, have been verified; OpenType Sanitizer validation and target-application compatibility remain unverified.
 
-| Control | Default | What it changes |
-| --- | ---: | --- |
-| Letter Spacing Sigma | 1 | Variation in spacing between letters. |
-| Word Spacing Sigma | 15 | Variation in spacing between words. |
-| Line Indent Sigma | 5 | Variation in each line's starting indentation. |
-| Font Size Sigma | 2 | Variation in character size around the base font size. |
-| Rotation Sigma | 1.5 | Variation in character angle, in degrees. |
-| Word Vertical Jitter | 2 | Up/down movement of words relative to their line. |
-| Character Vertical Jitter | 1 | Up/down movement of individual characters. |
-| Line Drift Amplitude | 2 | Amount of whole-line vertical waviness. |
-| Line Drift Frequency | 0.002 | Frequency of the whole-line vertical wave. |
-| Min / Max Word Space Scale | 1 / 1.5 | Lower and upper multipliers for word-space width. |
-| Min / Max Letter Space Scale | 1 / 1.25 | Lower and upper multipliers for letter-space width. |
-| Ink Pressure Range | 0–60 | Range of randomized ink-pressure values. |
+Choose **Projects** to save the current project to the local library, open a saved project, or duplicate one. Deleting a library entry requires confirmation and creates a full `.inkform` backup first. Inkform blocks deletion of the open project.
 
-There is no single “messiness” control: adjust the individual variance settings to change particular effects. Save Config writes the settings and selected font basenames to JSON. Load Config applies recognized fields; fields missing from the file are left unchanged. Reset Defaults restores the config defaults and selects all available fonts.
+Choose **Glyph library** to filter the selected character set by missing/completed status, excluded variants needing review, multiple variants, or available slots. Double-click a row or use **Open selected** to edit that character.
+
+Template review supports out-of-order pages, manual registration-marker placement, threshold adjustment, character reassignment, rectangular crop adjustment, and candidate acceptance/rejection. Scanned variants retain source crops and support threshold-based connected-component inclusion or exclusion. This does not replace contour tracing or real-scan validation.
+
+PDF scan rendering requires local `pdftoppm` (Poppler) in `PATH`. Normal use makes no network requests.
+
+Autosaves use the platform's local application-data directory under `Meletiq Inkform/autosave.json`.
+
+Schema versions 1–6 migrate to version 7. Pressure values are preserved when supplied by an input adapter; ordinary Tk events use neutral pressure. Project and template workflows run locally without network access.
+
+The project shelf lives in the same local application-data directory under `projects/`; deletion backups live under `projects/backups/`.
+
+The editor provides Basic Latin, Filipino, Extended Latin, and Symbols navigation packs. The **Unicode…** action accepts a pasted character, `U+` code point, or Unicode name.
+
+Footer reports last-saved project size against the 64 MiB file limit and warns near 48 MiB. If autosave fails, closing requires explicit confirmation.
+
+## Validation
+
+```bash
+python -m unittest test_inkform test_glyph_modes test_pdf_extraction test_unicode_text
+python -m unittest test_inkform_gui
+python -m unittest test_font_exports
+node --test web/tests/*.test.mjs
+node --check web/app.mjs
+python -m py_compile inkform.py inkform_gui.py validate_font.py font_export.py test_font_exports.py test_inkform.py test_inkform_gui.py
+python font_export.py --output-dir build/fonts
+python validate_font.py path/to/export.ttf
+python validate_font.py path/to/export.otf
+```
+
+The validator inspects table presence, cmap, outlines, glyph count, and GSUB/GPOS feature tags. `test_font_exports` shapes generated specimens with the local HarfBuzz shared library when available; it skips shaping when HarfBuzz is unavailable. Neither check substitutes for OpenType Sanitizer.
+
+## Original PDF renderer
+
+`gui.py` and `handwriter.py` continue to render text-extractable TXT, DOCX, and PDF input to raster-page PDFs. They are separate from Inkform font projects.
+
+## Project notes
+
+- [Architecture](ARCHITECTURE.md)
+- [Upstream audit](UPSTREAM_AUDIT.md)
+- [Implementation plan](IMPLEMENTATION_PLAN.md)
+- [Testing](TESTING.md)
+- [Font compatibility](FONT_COMPATIBILITY.md)
+- [Known limitations](KNOWN_LIMITATIONS.md)
+- [Third-party notices](THIRD_PARTY_NOTICES.md)
+- [Release checklist](RELEASE_CHECKLIST.md)
+- [Browser edition](web/README.md)
+
+Example artifacts live in `examples/`: synthetic projects, printable specimen template and manifest, synthetic scan fixture, genuine TTF and CFF OTF fonts, and FontTools validation reports. The font project is not generated from a person's handwriting. Rebuild fonts and reports with `python font_export.py --output-dir build/fonts`; generated output goes in `build/fonts/`.
 
 ## Demo / Screenshots
 

@@ -2,6 +2,7 @@ import os
 import sys
 import random
 import math
+import unicodedata
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 from typing import List, Tuple, Optional
 import config
@@ -62,7 +63,7 @@ class HandwritingGenerator:
                     missing = font.getmask("\U0010ffff")
                     supported = font.getbbox(char) is not None and not (
                         glyph.size == missing.size
-                        and glyph.tobytes() == missing.tobytes()
+                        and bytes(glyph) == bytes(missing)
                     )
                 except (OSError, ValueError):
                     supported = False
@@ -287,6 +288,11 @@ class HandwritingGenerator:
                 blank_rows += 1
         return "\n".join(rows)
 
+    @staticmethod
+    def _normalize_unicode_text(text: str) -> str:
+        """Normalize canonically equivalent input while preserving Unicode characters."""
+        return unicodedata.normalize("NFC", text)
+
     def convert_file_to_pdf(self, input_txt_path: str, output_pdf_path: str, background_image: Optional[Image.Image] = None):
         """
         Reads a text file and converts it to a handwritten PDF.
@@ -298,6 +304,7 @@ class HandwritingGenerator:
         else:
             with open(input_txt_path, 'r', encoding='utf-8') as f:
                 text = f.read()
+        text = self._normalize_unicode_text(text)
 
         # Layout constants
         # Convert margins from inches to pixels
